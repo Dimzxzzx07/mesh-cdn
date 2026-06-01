@@ -1,0 +1,22 @@
+{
+  "signalingUrl": "ws://localhost:9090",
+  "tracker": true,
+  "maxPeers": 5,
+  "chunkSize": 8192,
+  "encryptionEnabled": false,
+  "compressionEnabled": false,
+  "stunServers": ["stun:stun.l.google.com:19302"],
+  "turnServers": [],
+  "cacheSize": 10485760,
+  "cacheExpiry": 3600000,
+  "retryAttempts": 2,
+  "timeoutMs": 10000,
+  "enableMetrics": false,
+  "debugMode": true,
+  "allowedFileTypes": ["jpg", "png"],
+  "maxFileSize": 1048576,
+  "integrityCheck": true,
+  "poisoningProtection": true,
+  "bandwidthLimit": 5242880,
+  "priorityStrategy": "speed"
+}

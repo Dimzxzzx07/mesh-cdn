@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MeshCDN Advanced Example</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 20px; background: #1a1a2e; color: #eee; }
+    .container { max-width: 1200px; margin: 0 auto; }
+    .header { text-align: center; margin-bottom: 30px; }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 20px; }
+    .stat-card { background: #16213e; padding: 15px; border-radius: 8px; text-align: center; }
+    .stat-value { font-size: 24px; font-weight: bold; color: #00d9ff; }
+    .stat-label { font-size: 12px; color: #888; margin-top: 5px; }
+    .controls { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+    button { padding: 10px 20px; background: #0f3460; color: white; border: none; border-radius: 5px; cursor: pointer; transition: all 0.3s; }
+    button:hover { background: #1a5276; transform: translateY(-2px); }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .content { background: #16213e; border-radius: 8px; padding: 20px; min-height: 400px; }
+    .peer-list { margin-top: 20px; }
+    .peer-item { background: #0f3460; padding: 10px; margin: 5px 0; border-radius: 5px; display: flex; justify-content: space-between; }
+    .log { background: #0a0f1a; padding: 10px; border-radius: 5px; height: 200px; overflow-y: auto; font-family: monospace; font-size: 12px; margin-top: 20px; }
+    .log-entry { padding: 3px 0; border-bottom: 1px solid #1a1a2e; }
+    .log-info { color: #00d9ff; }
+    .log-error { color: #ff6b6b; }
+    .log-success { color: #51cf66; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>MeshCDN Advanced Demo</h1>
+      <p>P2P Serverless CDN via WebRTC Mesh Network</p>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card"><div class="stat-value" id="peerCount">0</div><div class="stat-label">Connected Peers</div></div>
+      <div class="stat-card"><div class="stat-value" id="cacheSize">0 MB</div><div class="stat-label">Cache Usage</div></div>
+      <div class="stat-card"><div class="stat-value" id="chunksCached">0</div><div class="stat-label">Chunks Cached</div></div>
+      <div class="stat-card"><div class="stat-value" id="uptime">0s</div><div class="stat-label">Uptime</div></div>
+    </div>
+
+    <div class="controls">
+      <button id="initBtn">Initialize MeshCDN</button>
+      <button id="loadVideoBtn" disabled>Load Video via Mesh</button>
+      <button id="loadImageBtn" disabled>Load Image via Mesh</button>
+      <button id="clearCacheBtn" disabled>Clear Cache</button>
+      <button id="destroyBtn" disabled>Destroy</button>
+    </div>
+
+    <div class="content">
+      <video id="videoPlayer" controls style="width: 100%; max-height: 300px; display: none;"></video>
+      <img id="imageDisplay" style="width: 100%; max-height: 300px; object-fit: contain; display: none;" />
+      <div id="placeholder" style="text-align: center; padding: 50px; color: #888;">Click a button to load content via P2P mesh network</div>
+    </div>
+
+    <div class="peer-list">
+      <h3>Active Peers</h3>
+      <div id="peerList"></div>
+    </div>
+
+    <div class="log">
+      <h4>Activity Log</h4>
+      <div id="logContainer"></div>
+    </div>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

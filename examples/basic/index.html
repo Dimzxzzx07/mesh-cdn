@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MeshCDN Basic Example</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    .container { max-width: 800px; margin: 0 auto; }
+    .status { padding: 10px; margin: 10px 0; border-radius: 5px; }
+    .connected { background: #d4edda; color: #155724; }
+    .disconnected { background: #f8d7da; color: #721c24; }
+    button { padding: 10px 20px; margin: 5px; cursor: pointer; }
+    .image-container { margin-top: 20px; }
+    img { max-width: 100%; border-radius: 5px; }
+    .metrics { font-size: 12px; color: #666; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>MeshCDN Basic Example</h1>
+    <div id="status" class="status disconnected">Disconnected</div>
+    <div>
+      <button id="initBtn">Initialize MeshCDN</button>
+      <button id="loadImageBtn" disabled>Load Large Image</button>
+    </div>
+    <div class="image-container">
+      <img id="demoImage" alt="Loaded image will appear here" />
+    </div>
+    <div class="metrics" id="metrics"></div>
+  </div>
+
+  <script type="module">
+    import { MeshCDN } from "../../dist/client/mesh-cdn.js";
+
+    let cdnInstance = null;
+    const statusDiv = document.getElementById("status");
+    const initBtn = document.getElementById("initBtn");
+    const loadImageBtn = document.getElementById("loadImageBtn");
+    const demoImage = document.getElementById("demoImage");
+    const metricsDiv = document.getElementById("metrics");
+
+    initBtn.addEventListener("click", async () => {
+      try {
+        statusDiv.textContent = "Initializing...";
+        statusDiv.className = "status";
+
+        cdnInstance = new MeshCDN({
+          signalingUrl: "wss://signaling.meshcdn.com",
+          tracker: true,
+          maxPeers: 10,
+          chunkSize: 16384,
+          encryptionEnabled: true,
+          enableMetrics: true,
+          debugMode: true
+        });
+
+        await cdnInstance.initialize();
+        await cdnInstance.registerServiceWorker("/mesh-worker.js");
+
+        statusDiv.textContent = "Connected to Mesh Network";
+        statusDiv.className = "status connected";
+        loadImageBtn.disabled = false;
+
+        setInterval(() => {
+          if (cdnInstance) {
+            metricsDiv.innerHTML = `Network active - ${new Date().toLocaleTimeString()}`;
+          }
+        }, 2000);
+      } catch (error) {
+        console.error("Failed to initialize:", error);
+        statusDiv.textContent = "Failed to connect";
+        statusDiv.className = "status disconnected";
+      }
+    });
+
+    loadImageBtn.addEventListener("click", async () => {
+      const imageUrl = "https://picsum.photos/800/600?random=" + Date.now();
+      demoImage.src = imageUrl;
+      demoImage.alt = "Loading...";
+      
+      metricsDiv.innerHTML = "Loading image via MeshCDN...";
+      
+      demoImage.onload = () => {
+        metricsDiv.innerHTML = "Image loaded successfully via P2P mesh network!";
+      };
+      
+      demoImage.onerror = () => {
+        metricsDiv.innerHTML = "Failed to load image";
+      };
+    });
+  </script>
+</body>
+</html>
